@@ -14,7 +14,7 @@
         
         <thead>
             <tr>
-                <th class="text-left align-top" scope="col">
+                <th>
                     formation<br />
                     <a href="{{ path('admin.formations.sort', {champ:'title', ordre:'ASC'}) }}" class="btn btn-info btn-sm active" role="button" aria-pressed="true"><</a>
                     <a href="{{ path('admin.formations.sort', {champ:'title', ordre:'DESC'}) }}" class="btn btn-info btn-sm active" role="button" aria-pressed="true">></a>
@@ -27,7 +27,7 @@
                         </div>
                     </form>                    
                 </th>
-                <th class="text-left align-top" scope="col">
+                <th>
                     playlist<br />
                     <a href="{{ path('admin.formations.sort', {table:'playlist', champ:'name', ordre:'ASC'}) }}" class="btn btn-info btn-sm active" role="button" aria-pressed="true"><</a>
                     <a href="{{ path('admin.formations.sort', {table:'playlist', champ:'name', ordre:'DESC'}) }}" class="btn btn-info btn-sm active" role="button" aria-pressed="true">></a>
@@ -40,7 +40,7 @@
                         </div>
                     </form>                    
                 </th>
-                <th class="text-left align-top" scope="col">
+                <th>
                     catégories
                     <form class="form-inline mt-1" method="POST" action="{{ path('admin.formations.findallcontain', {champ:'id', table:'categories'}) }}">
                         <select class="form-select form-select-sm" name="recherche" id="recherche" onchange="this.form.submit()">
@@ -56,12 +56,12 @@
                         </select>                    
                     </form>            
                 </th>
-                <th class="text-center align-top" scope="col">
+                <th>
                     date<br />
                     <a href="{{ path('admin.formations.sort', {champ:'publishedAt', ordre:'ASC'}) }}" class="btn btn-info btn-sm active" role="button" aria-pressed="true"><</a>
                     <a href="{{ path('admin.formations.sort', {champ:'publishedAt', ordre:'DESC'}) }}" class="btn btn-info btn-sm active" role="button" aria-pressed="true">></a>                    
                 </th>/
-                <th class="text-center align-top" scope="col">
+                <th>
                     actions
                 </th>
             </tr>

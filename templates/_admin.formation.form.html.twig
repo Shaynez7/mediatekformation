@@ -14,7 +14,19 @@
             {{ form_row(formformation.categories) }}
         </div>
         <div class="col">
-            <!-- emplacement image -->           
+            <!-- emplacement miniature vidéo -->
+            <div>
+                {{ form_row(formformation.videoId) }}
+            </div>
+            <div class="mt-2">
+                Miniature actuelle
+                {% if formation.videoId %}
+                    <img src="https://img.youtube.com/vi/{{ formation.videoId }}/hqdefault.jpg"
+                         class="card-img-top mt-1" alt="Miniature de la vidéo {{ formation.title }}" style="width:100%;height:auto;">
+                {% else %}
+                    <p>(aucune vidéo)</p>
+                {% endif %}
+            </div>
         </div>
     </div>           
 {{ form_end(formformation) }}
