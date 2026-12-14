@@ -22,7 +22,10 @@ class FormationType extends AbstractType
                 'widget' => 'single_text',
                 'data' => isset($options['data']) &&
                     $options['data']->getPublishedAt() != null ? $options['data']->getPublishedAt() : new DateTime('now'),
-                'label' => 'Publier le '
+                'label' => 'Publier le ',
+                'attr' => [
+                    'max' => (new \DateTime('today'))->format('Y-m-d'),
+                ],
             ])
             ->add('title', null, [
                 'label' => 'Titre'
