@@ -16,13 +16,13 @@ use Symfony\Component\Routing\Annotation\Route;
 class FormationsController extends AbstractController {
 
     /**
-     * 
+     * Repository des formations
      * @var FormationRepository
      */
     private $formationRepository;
     
     /**
-     * 
+     * Repository des catégories
      * @var CategorieRepository
      */
     private $categorieRepository;
@@ -30,11 +30,20 @@ class FormationsController extends AbstractController {
     const PAGEFORMATIONS = "pages/formations.html.twig";
     const PAGEFORMATION = "pages/formation.html.twig";
     
+    /**
+     * Constructeur du contrôleur des formations
+     * @param FormationRepository $formationRepository
+     * @param CategorieRepository $categorieRepository
+     */
     function __construct(FormationRepository $formationRepository, CategorieRepository $categorieRepository) {
         $this->formationRepository = $formationRepository;
         $this->categorieRepository= $categorieRepository;
     }
     
+    /**
+     * Affiche la liste des formations avec les catégories
+     * @return Response
+     */
     #[Route('/formations', name: 'formations')]
     public function index(): Response{
         $formations = $this->formationRepository->findAll();
@@ -45,6 +54,13 @@ class FormationsController extends AbstractController {
         ]);
     }
 
+    /**
+     * Trie les formations selon un ordre
+     * @param string $champ
+     * @param string $ordre
+     * @param string $table
+     * @return Response
+     */
     #[Route('/formations/tri/{champ}/{ordre}/{table}', name: 'formations.sort')]
     public function sort($champ, $ordre, $table=""): Response{
         $formations = $this->formationRepository->findAllOrderBy($champ, $ordre, $table);
@@ -55,6 +71,13 @@ class FormationsController extends AbstractController {
         ]);
     }     
 
+    /**
+     * Filtre les formations selon une valeur
+     * @param string $champ
+     * @param Request $request
+     * @param string $table
+     * @return Response
+     */
     #[Route('/formations/recherche/{champ}/{table}', name: 'formations.findallcontain')]
     public function findAllContain($champ, Request $request, $table=""): Response{
         $valeur = $request->get("recherche");
@@ -68,6 +91,11 @@ class FormationsController extends AbstractController {
         ]);
     }  
 
+    /**
+     * Affiche la page spécifique à une formation
+     * @param int $id
+     * @return Response
+     */
     #[Route('/formations/formation/{id}', name: 'formations.showone')]
     public function showOne($id): Response{
         $formation = $this->formationRepository->find($id);

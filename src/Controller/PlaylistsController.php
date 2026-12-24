@@ -10,7 +10,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
 /**
- * Description of PlaylistsController
+ * Contrôleur des playlists
  *
  * @author emds
  */
@@ -23,13 +23,13 @@ class PlaylistsController extends AbstractController {
     private $playlistRepository;
     
     /**
-     * 
+     * Repository des playlists
      * @var FormationRepository
      */
     private $formationRepository;
     
     /**
-     * 
+     * Repository des catégories
      * @var CategorieRepository
      */
     private $categorieRepository;    
@@ -37,6 +37,13 @@ class PlaylistsController extends AbstractController {
     const PAGEPLAYLISTS = "pages/playlists.html.twig";
     const PAGEPLAYLIST = "pages/playlist.html.twig";
     
+    
+    /**
+     * Constructeur du contrôleur des playlists
+     * @param PlaylistRepository $playlistRepository
+     * @param CategorieRepository $categorieRepository
+     * @param FormationRepository $formationRespository
+     */
     function __construct(PlaylistRepository $playlistRepository, 
             CategorieRepository $categorieRepository,
             FormationRepository $formationRespository) {
@@ -46,7 +53,7 @@ class PlaylistsController extends AbstractController {
     }
     
     /**
-     * @Route("/playlists", name="playlists")
+     * Affiche la liste des playlists
      * @return Response
      */
     #[Route('/playlists', name: 'playlists')]
@@ -59,6 +66,12 @@ class PlaylistsController extends AbstractController {
         ]);
     }
 
+    /**
+     * Trie les playlists selon un ordre
+     * @param string $champ
+     * @param string $ordre
+     * @return Response
+     */
     #[Route('/playlists/tri/{champ}/{ordre}', name: 'playlists.sort')]
     public function sort($champ, $ordre): Response{
         switch($champ){
@@ -79,6 +92,13 @@ class PlaylistsController extends AbstractController {
         ]);
     }          
 
+    /**
+     * Filtre les playlists selon une valeur
+     * @param string $champ
+     * @param Request $request
+     * @param string $table
+     * @return Response
+     */
     #[Route('/playlists/recherche/{champ}/{table}', name: 'playlists.findallcontain')]
     public function findAllContain($champ, Request $request, $table=""): Response{
         $valeur = $request->get("recherche");
@@ -92,6 +112,11 @@ class PlaylistsController extends AbstractController {
         ]);
     }  
 
+    /**
+     * Affiche la page spécifique à une playlist
+     * @param int $id
+     * @return Response
+     */
     #[Route('/playlists/playlist/{id}', name: 'playlists.showone')]
     public function showOne($id): Response{
         $playlist = $this->playlistRepository->find($id);

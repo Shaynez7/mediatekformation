@@ -1,10 +1,5 @@
 <?php
 
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Scripting/PHPClass.php to edit this template
- */
-
 namespace App\Controller\admin;
 
 use App\Entity\Playlist;
@@ -16,22 +11,29 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
 /**
- * Description of AdminPlaylistsController
+ * Contrôleur admin des playlists
  *
  * @author Shayn
  */
 class AdminPlaylistsController extends AbstractController{
     /**
-     * 
+     * Repository des playlists
      * @var PlaylistRepository
      */
     private $playlistRepository;
     
-    
+    /**
+     * Constructeur du contrôleur admin des playlists
+     * @param PlaylistRepository $playlistRepository
+     */
     function __construct(PlaylistRepository $playlistRepository) {
         $this->playlistRepository = $playlistRepository;
     }
     
+    /**
+     * Affiche la liste des playlists
+     * @return Response
+     */
     #[Route('/admin/playlists', name: 'admin.playlists')]
     public function index(): Response{
         $playlists = $this->playlistRepository->findAllOrderByName('ASC');
@@ -40,6 +42,13 @@ class AdminPlaylistsController extends AbstractController{
         ]);
     }
     
+    /**
+     * Trie les playlists selon un ordre
+     * @param string $champ
+     * @param string $ordre
+     * @param string $table
+     * @return Response
+     */
     #[Route('/admin/playlists/tri/{champ}/{ordre}/{table}', name: 'admin.playlists.sort')]
     public function sort($champ, $ordre, $table=""): Response{
         switch($champ){
@@ -55,6 +64,13 @@ class AdminPlaylistsController extends AbstractController{
         ]);
     }     
 
+    /**
+     * Filtre les playlists selon une valeur
+     * @param string $champ
+     * @param Request $request
+     * @param string $table
+     * @return Response
+     */
     #[Route('/admin/playlists/recherche/{champ}/{table}', name: 'admin.playlists.findallcontain')]
     public function findAllContain($champ, Request $request, $table=""): Response{
         $valeur = $request->get("recherche");
@@ -66,6 +82,11 @@ class AdminPlaylistsController extends AbstractController{
         ]);
     }  
     
+    /**
+     * Supprime une playlist (si elle n'a aucune formation)
+     * @param int $id
+     * @return Response
+     */
     #[Route('/admin/playlists/suppr/{id}', name: 'admin.playlist.suppr')]
     public function suppr(int $id): Response{
         $playlist = $this->playlistRepository->find($id);
@@ -75,7 +96,12 @@ class AdminPlaylistsController extends AbstractController{
         return $this->redirectToRoute('admin.playlists');
     }
     
-    
+    /**
+     * Modifie une playlist
+     * @param int $id
+     * @param Request $request
+     * @return Response
+     */
     #[Route('/admin/playlists/edit/{id}', name: 'admin.playlist.edit')]
     public function edit(int $id, Request $request): Response
     {
@@ -94,6 +120,11 @@ class AdminPlaylistsController extends AbstractController{
         ]);
     }
     
+    /**
+     * Ajoute une nouvelle playlist
+     * @param Request $request
+     * @return Response
+     */
     #[Route('/admin/playlists/ajout', name: 'admin.playlist.ajout')]
     public function ajout(Request $request): Response{
         $playlist = new Playlist();

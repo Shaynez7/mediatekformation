@@ -12,23 +12,29 @@ use Symfony\Component\Routing\Annotation\Route;
 
 
 /**
- * Description of AdminCategoriesController
+ * Contrôleur admin des catégories
  *
  * @author Shayn
  */
 class AdminCategoriesController extends AbstractController {
 
     /**
-     * 
+     * Repository des catégories
      * @var CategorieRepository
      */
     private $categorieRepository;
     
-    
+    /**
+     * Constructeur du contrôleur admin des catégories
+     * @param CategorieRepository $categorieRepository
+     */
     function __construct(CategorieRepository $categorieRepository) {
         $this->categorieRepository= $categorieRepository;
     }
-    
+    /**
+     * Affiche la liste des catégories
+     * @return Response
+     */
     #[Route('/admin/categories', name: 'admin.categories')]
     public function index(): Response{
         $categories = $this->categorieRepository->findAll();
@@ -37,6 +43,11 @@ class AdminCategoriesController extends AbstractController {
         ]);
     }
     
+    /**
+     * Supprime une catégorie (si elle n'est lié à aucune formation)
+     * @param int $id
+     * @return Response
+     */
     #[Route('/admin/categorie/suppr/{id}', name: 'admin.categorie.suppr')]
     public function suppr(int $id): Response{
         $categorie = $this->categorieRepository->find($id);
@@ -46,7 +57,11 @@ class AdminCategoriesController extends AbstractController {
         return $this->redirectToRoute('admin.categories');
     }
     
-    
+    /**
+     * Ajoute une nouvelle catégorie (si elle n'existe pas déjà)
+     * @param Request $request
+     * @return Response
+     */
     #[Route('/admin/categorie/ajout', name: 'admin.categorie.ajout')]
     public function ajout(Request $request): Response{
         $nomCategorie = $request->get("nom");

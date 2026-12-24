@@ -13,8 +13,17 @@ use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
 use DateTime;
 
+/**
+ * Formulaire pour l'ajout et la modification d'une formation
+ */
 class FormationType extends AbstractType
 {
+    /**
+     * Définit les champs du formulaire de formation
+     * @param FormBuilderInterface $builder
+     * @param array $options
+     * @return void
+     */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
@@ -51,6 +60,11 @@ class FormationType extends AbstractType
         ;
     }
 
+    /**
+     * Configurations des options
+     * @param OptionsResolver $resolver
+     * @return void
+     */
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([

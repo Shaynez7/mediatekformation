@@ -9,6 +9,12 @@ use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 
 class LoginController extends AbstractController
 {
+    
+    /**
+     * Affiche le formulaire de connexion avec les erreurs
+     * @param AuthenticationUtils $authenticationUtils
+     * @return Response
+     */
     #[Route('/login', name: 'app_login')] // garde la route générée dans ton LoginController
     public function index(AuthenticationUtils $authenticationUtils): Response
     {
@@ -23,6 +29,10 @@ class LoginController extends AbstractController
         ]);
     }
     
+    /**
+     * Déconnecte l'utilisateur
+     * @return void
+     */
     #[Route('/logout', name: 'logout')]
     public function logout() {
 
